@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Poèmes d’Amour</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #eac1f5, #ffe4e1);
+      color: #333;
+    }
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button, select {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff1493;
+    }
+    .error-msg {
+      color: red;
+      margin-top: 10px;
+    }
+    .poeme-list {
+      margin-top: 20px;
+    }
+    .poeme {
+      background: #fff0f5;
+      margin-bottom: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="auth">
+    <h2>Connexion</h2>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Nom d'utilisateur" required>
+      <input type="password" id="password" placeholder="Mot de passe" required>
+      <button type="submit">Se connecter</button>
+      <p id="error-msg" class="error-msg"></p>
+    </form>
+    <p>Pas de compte ? <a href="#" onclick="showRegister()">Créer un compte</a></p>
+
+    <div id="register" style="display: none;">
+      <h2>Inscription</h2>
+      <form id="register-form">
+        <input type="text" id="new-username" placeholder="Nouveau nom" required>
+        <input type="password" id="new-password" placeholder="Nouveau mot de passe" required>
+        <button type="submit">S'inscrire</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container" id="app" style="display: none;">
+    <header>
+      <img src="veikko_logo.png" alt="Logo" style="height:40px; margin-right:10px;">
+      <h3>Poèmes d’Amour</h3>
+      <select id="language-selector">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="sw">Swahili</option>
+        <option value="ln">Lingala</option>
+      </select>
+      <button onclick="logout()">Déconnexion</button>
+    </header>
+    <div id="poeme-list" class="poeme-list"></div>
+  </div>
+
+  <footer style="text-align: center; padding: 20px; font-size: 14px; color: #888;">
+    © 2025 Veikko Create. Tous droits réservés.
+  </footer>
+
+  <script>
+    const poems = {"fr": ["Ton sourire éclaire mes jours sombres.", "Mon cœur bat pour toi chaque seconde.", "Ton amour est une mélodie dans mon âme.", "Chaque instant avec toi est un trésor.", "Je t"aime plus que les mots ne peuvent le dire.", "Tu es la lumière de ma vie.", "Mon cœur t"appartient pour toujours.", "Ton regard me fait fondre.", "Je veux passer ma vie à t’aimer.", "Avec toi, je me sens complet."], "en": ["Your smile lights up my darkest days.", "My heart beats for you every second.", "Your love is the melody in my soul.", "Every moment with you is a treasure.", "I love you more than words can say.", "You are the light of my life.", "My heart belongs to you forever.", "Your gaze melts my soul.", "I want to spend my life loving you.", "With you, I feel complete."], "sw": ["Tabasamu lako linang"aa kila siku yangu.", "Moyo wangu hupiga kwa ajili yako kila sekunde.", "Upendo wako ni wimbo moyoni mwangu.", "Kila muda na wewe ni hazina.", "Nakupenda zaidi ya maneno.", "Wewe ni mwanga wa maisha yangu.", "Moyo wangu ni wako milele.", "Machoni pako napata raha.", "Nataka kutumia maisha yangu nikikupenda.", "Pamoja nawe, najihisi kamili."], "ln": ["Poso na yo epelisaka motema na ngai.", "Motema na ngai ebetaka mpo na yo.", "Bolingo na yo ezali loyembo na molimo na ngai.", "Tango nyonso na yo ezali eloko ya motuya.", "Nalingaka yo koleka maloba.", "Ozali pole na bomoyi na ngai.", "Motema na ngai ezali na yo libela.", "Misisa na yo etindaka ngai kokangama.", "Nalingi kozala na yo libela.", "Na yo, nazalaka na kimia ya solo."]};
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const selector = document.getElementById("language-selector");
+      const poemeList = document.getElementById("poeme-list");
+
+      if (localStorage.getItem("loggedIn")) {
+        showApp();
+        renderPoems("fr");
+      }
+
+      if (loginForm) {
+        loginForm.onsubmit = (e) => {
+          e.preventDefault();
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+          const user = JSON.parse(localStorage.getItem(username));
+          if (!user) {
+            document.getElementById("error-msg").innerText = "Nom d’utilisateur incorrect.";
+          } else if (user.password !== password) {
+            document.getElementById("error-msg").innerText = "Mot de passe incorrect.";
+          } else {
+            localStorage.setItem("loggedIn", username);
+            showApp();
+            renderPoems("fr");
+          }
+        };
+      }
+
+      if (registerForm) {
+        registerForm.onsubmit = (e) => {
+          e.preventDefault();
+          const newUser = document.getElementById("new-username").value;
+          const newPass = document.getElementById("new-password").value;
+          localStorage.setItem(newUser, JSON.stringify({ password: newPass }));
+          alert("Compte créé !");
+          document.getElementById("register").style.display = "none";
+        };
+      }
+
+      if (selector) {
+        selector.onchange = () => {
+          renderPoems(selector.value);
+        };
+      }
+
+      function renderPoems(lang) {
+        poemeList.innerHTML = "";
+        poems[lang].forEach(text => {
+          const div = document.createElement("div");
+          div.className = "poeme";
+          div.innerText = text;
+          poemeList.appendChild(div);
+        });
+      }
+
+      function showApp() {
+        document.getElementById("auth").style.display = "none";
+        document.getElementById("app").style.display = "block";
+      }
+    });
+
+    function showRegister() {
+      document.getElementById("register").style.display = "block";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      location.reload();
+    }
+  </script>
+</body>
+</html>
