@@ -1,178 +1,486 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <h1>Poèmes d'amour</h1>
-  <h1>💖💖💖</h1>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c86b8a" />
   <title>Poèmes d’Amour</title>
   <style>
+    :root {
+      --ink: #422a35;
+      --muted: #806b73;
+      --rose: #b95078;
+      --rose-dark: #92375d;
+      --blush: #fff4f7;
+      --cream: #fffaf8;
+      --white: #ffffff;
+      --line: rgba(104, 58, 78, 0.12);
+      --shadow: 0 22px 60px rgba(99, 55, 73, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
+      min-height: 100vh;
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(to right, #eac1f5, #ffe4e1);
-      color: #333;
+      font-family: Inter, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.95), transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(241, 168, 191, 0.38), transparent 30%),
+        linear-gradient(135deg, #f8e8ed 0%, #fdf8f5 58%, #eedfe9 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='10' cy='10' r='1' fill='%23b95078'/%3E%3C/svg%3E");
+    }
+
+    .page-shell {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
     }
 
     .container {
-      max-width: 500px;
-      margin: 60px auto;
-      padding: 30px;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      color: white;
+      width: min(520px, 100%);
+      margin: 0 auto;
+      padding: 38px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
     }
 
+    .app-container { width: min(760px, 100%); }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d8759b, #a84068);
+      color: white;
+      font-size: 28px;
+      box-shadow: 0 12px 28px rgba(185, 80, 120, 0.24);
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 7vw, 42px);
+      line-height: 1;
+    }
+
+    .brand p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h2 { margin-bottom: 22px; text-align: center; }
+
+    form { width: 100%; }
+
     input, button, select {
-      display: block;
       width: 100%;
-      padding: 12px;
+      min-height: 48px;
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    input, select {
+      display: block;
       margin-top: 10px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: rgba(185, 80, 120, 0.55);
+      box-shadow: 0 0 0 4px rgba(185, 80, 120, 0.10);
     }
 
     button {
-      background-color: #ff69b4;
-      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 14px;
+      padding: 12px 18px;
       border: none;
+      background: var(--rose);
+      color: white;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 10px 24px rgba(185, 80, 120, 0.18);
+      transition: transform 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     button:hover {
-      background-color: #ff1493;
+      background: var(--rose-dark);
+      box-shadow: 0 12px 28px rgba(146, 55, 93, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .text-link {
+      color: var(--rose-dark);
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .account-switch {
+      margin: 18px 0 0;
+      text-align: center;
+      color: var(--muted);
     }
 
     .error-msg {
-      color: red;
-      margin-top: 10px;
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: #b43a54;
+      text-align: center;
+      font-size: 14px;
     }
 
-    .poeme-list {
-      margin-top: 20px;
-    }
-
-    .poeme {
-      background: #ff69b4;
-      margin-bottom: 15px;
-      padding: 12px;
-      border-radius: 10px;
-      box-shadow: 0 0 6px rgba(0,0,0,0.1);
-    }
+    #register { margin-top: 20px; }
 
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
-    footer{
-      text-align: center;
-      font-familly: italic;
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    h1{
-      color: #ff69b4;
-      font-style: roboto;
+
+    .app-title .heart {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--rose);
+    }
+
+    .app-title h3 { margin: 0; font-family: Georgia, serif; font-size: 21px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #language-selector {
+      width: 150px;
+      margin: 0;
+      background: white;
+    }
+
+    .logout-button {
+      width: auto;
+      min-height: 48px;
+      margin: 0;
+      background: transparent;
+      color: var(--rose-dark);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .logout-button:hover { background: var(--blush); box-shadow: none; }
+
+    .poeme-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .poeme {
+      min-height: 150px;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: 24px;
+      border: 1px solid rgba(185, 80, 120, 0.10);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff, #fff7fa);
+      box-shadow: 0 8px 22px rgba(99, 55, 73, 0.07);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.55;
       text-align: center;
     }
 
+    footer {
+      width: 100%;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
 
+    @media (max-width: 600px) {
+      .page-shell { align-items: start; padding: 14px 10px; }
+      .container { padding: 26px 18px; border-radius: 22px; }
+      header { align-items: stretch; flex-direction: column; }
+      .app-title { justify-content: center; }
+      .header-actions { width: 100%; }
+      #language-selector { flex: 1; width: auto; }
+      .logout-button { width: 48px; padding: 0; font-size: 0; }
+      .logout-button::after { content: "↪"; font-size: 20px; }
+      .poeme-list { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container" id="auth">
-    <h2>Connexion</h2>
-    <form id="login-form">
-      <input type="text" id="username" placeholder="Nom d'utilisateur" required>
-      <input type="password" id="password" placeholder="Mot de passe" required>
-      <button type="submit">Se connecter</button>
-      <p id="error-msg" class="error-msg"></p>
-    </form>
-    <p>Pas de compte ? <a href="#" onclick="showRegister()">Créer un compte</a></p>
+  <main class="page-shell">
+    <div class="container" id="auth">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">♥</div>
+        <h1>Poèmes d’Amour</h1>
+        <p>Des mots doux, dans toutes les langues</p>
+      </div>
 
-    <div id="register" style="display: none;">
-      <h2>Inscription</h2>
-      <form id="register-form">
-        <input type="text" id="new-username" placeholder="Nouveau nom" required>
-        <input type="password" id="new-password" placeholder="Nouveau mot de passe" required>
-        <button type="submit">S'inscrire</button>
+      <h2>Connexion</h2>
+      <form id="login-form">
+        <input type="text" id="username" placeholder="Nom d’utilisateur" autocomplete="username" required />
+        <input type="password" id="password" placeholder="Mot de passe" autocomplete="current-password" required />
+        <button type="submit">Se connecter</button>
+        <p id="error-msg" class="error-msg" role="alert"></p>
       </form>
-    </div>
-  </div>
 
-  <div class="container" id="app" style="display: none;">
-    <header>
-      <select id="language-selector">
-        <option value="fr">Français</option>
-        <option value="en">English</option>
-        <option value="sw">Swahili</option>
-        <option value="ln">Lingala</option>
-      </select>
-      <button onclick="logout()">Déconnexion</button>
-    </header>
-    <div id="poeme-list" class="poeme-list"></div>
-  </div>
+      <p class="account-switch">Pas de compte ? <a class="text-link" href="#" id="show-register">Créer un compte</a></p>
+
+      <div id="register" style="display: none;">
+        <h2>Inscription</h2>
+        <form id="register-form">
+          <input type="text" id="new-username" placeholder="Nouveau nom" autocomplete="username" required />
+          <input type="password" id="new-password" placeholder="Nouveau mot de passe" autocomplete="new-password" required />
+          <button type="submit">S’inscrire</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container app-container" id="app" style="display: none;">
+      <header>
+        <div class="app-title">
+          <span class="heart" aria-hidden="true">♥</span>
+          <h3>Poèmes d’Amour</h3>
+        </div>
+        <div class="header-actions">
+          <select id="language-selector" aria-label="Langue des poèmes">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="sw">Swahili</option>
+            <option value="ln">Lingala</option>
+          </select>
+          <button class="logout-button" type="button" id="logout-button" title="Déconnexion">Déconnexion</button>
+        </div>
+      </header>
+
+      <div id="poeme-list" class="poeme-list"></div>
+    </div>
+
+    <footer>© 2025 Veikko Create. Tous droits réservés.</footer>
+  </main>
 
   <script>
     const poems = {
-      fr: ["Ton sourire éclaire mes jours sombres.","Mon cœur bat pour toi chaque seconde.","L’amour que j’ai pour toi dépasse les mots.","Chaque battement de mon cœur murmure ton nom.","Tu es ma lumière dans l’obscurité.","Ton regard me réchauffe plus que le soleil.","Aucune distance ne peut éteindre ce que je ressens pour toi.","Je t’aime comme on respire, sans y penser.","Ta voix est la mélodie de mon bonheur.","Avec toi, chaque instant devient éternité.","Tu es l’âme sœur que mon cœur attendait.","Même le silence parle quand je pense à toi.","Je t’aime sans condition, sans raison, sans fin.","Chaque matin est beau quand il commence par toi.","Mon cœur t’appartient et ne veut personne d’autre.","Dans tes bras, je trouve la paix.","Tu es la poésie de ma vie.","Je rêve de toi même éveillé.","L’amour que j’ai pour toi ne connaît pas d’horizon.","Tu es ma destination préférée."],
-      en: ["Your smile lights up my darkest days.","My heart beats for you every second.","The love I have for you goes beyond words.","Every heartbeat whispers your name.","You are my light in the dark.","Your eyes warm me more than the sun.","No distance can erase what I feel for you.","I love you like breathing — effortlessly.","Your voice is the melody of my joy.","With you, every moment is forever.","You are the soulmate my heart was waiting for.","Even silence speaks when I think of you.","I love you unconditionally, endlessly.","Every morning is beautiful with you in it.","My heart belongs to you and no one else.","In your arms, I find peace.","You are the poetry of my life.","I dream of you while I’m awake.","My love for you has no end.","You are my favorite place to be."],
-      sw: ["Tabasamu lako linang'aa kila siku yangu.","Moyo wangu hupiga kwa ajili yako kila sekunde.","Upendo wangu kwako hauna mipaka.","Kila pumzi ni wimbo wa mapenzi yangu kwako.","Wewe ni mwangaza wa giza langu.","Macho yako hunipa joto kuliko jua.","Umbali hauwezi kufuta hisia zangu.","Nakupenda kama kupumua — bila kujua.","Sauti yako ni muziki wa furaha yangu.","Pamoja na wewe, kila wakati ni wa milele.","Wewe ndiye roho rafiki niliyesubiri.","Kimya huongea nifikiriapo juu yako.","Nakupenda bila masharti wala mwisho.","Asubuhi huangaza nikuonapo.","Moyo wangu ni wako peke yako.","Katika mikono yako napata amani.","Wewe ni mashairi ya maisha yangu.","Nakuota hata nikiwa macho.","Upendo wangu hauna mpaka.","Wewe ni mahali pazuri zaidi."],
-      ln: ["Poso na yo epelisaka motema na ngai.","Motema na ngai ebetaka mpo na yo.","Bolingo na ngai ezali likolo ya maloba.","Bampema nyonso na ngai ezali lokola bolingo.","Ozali pole na molili ya bomoi na ngai.","Misisa na yo ekotisaka ngai kimia koleka moi.","Esika ezali mosika, kasi motema etikali pene.","Nalingi yo lokola kopema — kozanga komiyeba.","Loboko na yo ezali lolenge ya libaku.","Na yo, tango ekozala se tango ya bolingo.","Ozali elengi ya motema na ngai.","Ntango nyonso, nakanisaka yo.","Bolingo na ngai epusana te.","Tongo nyonso ezalaka kitoko na yo.","Motema na ngai ezali na kombo na yo.","Na maboko na yo, nakutaka kimya.","Ozali ndoto ya mokolo na butu.","Nakanisaka yo ata ntango nazali kolala te.","Bolingo oyo ezali ya solo.","Ozali esika ya sika na bomoyi na ngai."]
+      fr: [
+        "Ton sourire éclaire mes jours sombres.",
+        "Mon cœur bat pour toi chaque seconde.",
+        "L’amour que j’ai pour toi dépasse les mots.",
+        "Chaque battement de mon cœur murmure ton nom.",
+        "Tu es ma lumière dans l’obscurité.",
+        "Ton regard me réchauffe plus que le soleil.",
+        "Aucune distance ne peut éteindre ce que je ressens pour toi.",
+        "Je t’aime comme on respire, sans y penser.",
+        "Ta voix est la mélodie de mon bonheur.",
+        "Avec toi, chaque instant devient éternité.",
+        "Tu es l’âme sœur que mon cœur attendait.",
+        "Même le silence parle quand je pense à toi.",
+        "Je t’aime sans condition, sans raison, sans fin.",
+        "Chaque matin est beau quand il commence par toi.",
+        "Mon cœur t’appartient et ne veut personne d’autre.",
+        "Dans tes bras, je trouve la paix.",
+        "Tu es la poésie de ma vie.",
+        "Je rêve de toi même éveillé.",
+        "Mon amour pour toi ne connaît pas d’horizon.",
+        "Tu es ma destination préférée."
+      ],
+      en: [
+        "Your smile lights up my darkest days.",
+        "My heart beats for you every second.",
+        "The love I have for you goes beyond words.",
+        "Every heartbeat whispers your name.",
+        "You are my light in the dark.",
+        "Your eyes warm me more than the sun.",
+        "No distance can erase what I feel for you.",
+        "I love you like breathing — effortlessly.",
+        "Your voice is the melody of my joy.",
+        "With you, every moment is forever.",
+        "You are the soulmate my heart was waiting for.",
+        "Even silence speaks when I think of you.",
+        "I love you unconditionally and endlessly.",
+        "Every morning is beautiful with you in it.",
+        "My heart belongs to you and no one else.",
+        "In your arms, I find peace.",
+        "You are the poetry of my life.",
+        "I dream of you while I’m awake.",
+        "My love for you has no end.",
+        "You are my favorite place to be."
+      ],
+      sw: [
+        "Tabasamu lako linang’aa kila siku yangu.",
+        "Moyo wangu hupiga kwa ajili yako kila sekunde.",
+        "Upendo wangu kwako hauna mipaka.",
+        "Kila pumzi ni wimbo wa mapenzi yangu kwako.",
+        "Wewe ni mwangaza wa giza langu.",
+        "Macho yako hunipa joto kuliko jua.",
+        "Umbali hauwezi kufuta hisia zangu.",
+        "Nakupenda kama kupumua — bila kujitahidi.",
+        "Sauti yako ni muziki wa furaha yangu.",
+        "Pamoja na wewe, kila wakati ni wa milele.",
+        "Wewe ndiye roho rafiki niliyetarajia.",
+        "Kimya huzungumza nikifikiria juu yako.",
+        "Nakupenda bila masharti wala mwisho.",
+        "Asubuhi inakuwa nzuri nikuonapo.",
+        "Moyo wangu ni wako peke yako.",
+        "Katika mikono yako napata amani.",
+        "Wewe ni mashairi ya maisha yangu.",
+        "Nakuota hata nikiondoka macho.",
+        "Upendo wangu kwako hauna kikomo.",
+        "Wewe ni mahali pangu bora."
+      ],
+      ln: [
+        "Emoni na yo epelisi mikolo na ngai minyama.",
+        "Motema na ngai ebetaka mpo na yo.",
+        "Bolingo na ngai ezali koleka maloba.",
+        "Motema na ngai ezali kopesa kombo na yo.",
+        "Ozali pole na molili ya bomoi na ngai.",
+        "Misala na yo esilisaka ngai malamu koleka moyi.",
+        "Mosika ekoki te kosilisa bolingo na ngai.",
+        "Nalingi yo lokola kopema — kozanga komiyeba.",
+        "Mongongo na yo ezali nzembo ya esengo na ngai.",
+        "Na yo, tango nyonso ekomaka sekiné.",
+        "Ozali molongani ya motema na ngai.",
+        "Ata kimia ezali koloba ntango nazoli kokanisa yo.",
+        "Nalingi yo na kozanga likanisi, na kozanga nsuka.",
+        "Tongo nyonso ezali kitoko na komona yo.",
+        "Motema na ngai ezali na yo kaka.",
+        "Na maboko na yo, nazali koyoka kimia.",
+        "Ozali nzembo ya bomoi na ngai.",
+        "Nakanisaka yo ata nazali kokosama te.",
+        "Bolingo na ngai mpo na yo ezali na nsuka te.",
+        "Ozali esika na ngai ya bolingo."
+      ]
     };
 
     document.addEventListener("DOMContentLoaded", () => {
       const loginForm = document.getElementById("login-form");
       const registerForm = document.getElementById("register-form");
       const selector = document.getElementById("language-selector");
-      const poemeList = document.getElementById("poeme-list");
+      const poemList = document.getElementById("poeme-list");
+      const errorMessage = document.getElementById("error-msg");
+
+      document.getElementById("show-register").addEventListener("click", (event) => {
+        event.preventEventDefault();
+      });
+
+      document.getElementById("show-register").onclick = () => {
+        document.getElementById("register").style.display = "block";
+        return false;
+      };
 
       if (localStorage.getItem("loggedIn")) {
         showApp();
-        renderPoems("fr");
+        renderPoems(selector.value);
       }
 
-      if (loginForm) {
-        loginForm.onsubmit = (e) => {
-          e.preventDefault();
-          const username = document.getElementById("username").value;
-          const password = document.getElementById("password").value;
-          const user = JSON.parse(localStorage.getItem(username));
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        try {
+          const storedUser = localStorage.getItem(username);
+          const user = storedUser ? JSON.parse(storedUser) : null;
+
           if (user && user.password === password) {
             localStorage.setItem("loggedIn", username);
+            errorMessage.textContent = "";
             showApp();
-            renderPoems("fr");
+            renderPoems(selector.value);
           } else {
-            document.getElementById("error-msg").innerText = "Nom ou mot de passe incorrect.";
+            errorMessage.textContent = "Nom ou mot de passe incorrect.";
           }
-        };
-      }
+        } catch {
+          errorMessage.textContent = "Une erreur est survenue. Réessayez.";
+        }
+      });
 
-      if (registerForm) {
-        registerForm.onsubmit = (e) => {
-          e.preventDefault();
-          const newUser = document.getElementById("new-username").value;
-          const newPass = document.getElementById("new-password").value;
-          localStorage.setItem(newUser, JSON.stringify({ password: newPass }));
-          alert("Compte créé !");
-          document.getElementById("register").style.display = "none";
-        };
-      }
+      registerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const username = document.getElementById("new-username").value.trim();
+        const password = document.getElementById("new-password").value;
 
-      if (selector) {
-        selector.onchange = () => {
-          renderPoems(selector.value);
-        };
-      }
+        if (!username || !password) return;
+        if (localStorage.getItem(username)) {
+          alert("Ce nom d’utilisateur existe déjà.");
+          return;
+        }
 
-      function renderPoems(lang) {
-        poemeList.innerHTML = "";
-        poems[lang].forEach(text => {
-          const div = document.createElement("div");
-          div.className = "poeme";
-          div.innerText = text;
-          poemeList.appendChild(div);
+        localStorage.setItem(username, JSON.stringify({ password }));
+        alert("Compte créé !");
+        document.getElementById("register").style.display = "none";
+        registerForm.reset();
+      });
+
+      selector.addEventListener("change", () => renderPoems(selector.value));
+      document.getElementById("logout-button").addEventListener("click", () => {
+        localStorage.removeItem("loggedIn");
+        location.reload();
+      });
+
+      function renderPoems(language) {
+        poemList.replaceChildren();
+
+        poems[language].forEach((text) => {
+          const card = document.createElement("article");
+          card.className = "poeme";
+          card.textContent = text;
+          poemList.appendChild(card);
         });
       }
 
@@ -180,17 +488,12 @@
         document.getElementById("auth").style.display = "none";
         document.getElementById("app").style.display = "block";
       }
+
+      document.getElementById("show-register").addEventListener("click", (event) => {
+        event.preventDefault();
+        document.getElementById("register").style.display = "block";
+      });
     });
-
-    function showRegister() {
-      document.getElementById("register").style.display = "block";
-    }
-
-    function logout() {
-      localStorage.removeItem("loggedIn");
-      location.reload();
-    }
   </script>
 </body>
-  <footer>&copy veikko create 2025 All Right Reserved</footer>
 </html>
